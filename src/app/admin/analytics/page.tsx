@@ -1,0 +1,10 @@
+import { BarChart3, TrendingDown, TrendingUp, UsersRound } from "lucide-react";
+import { DashboardShell, MetricCard } from "@/components/lms/primitives";
+import { adminNav } from "@/components/lms/dashboard-data";
+import { students } from "@/data/mock";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+
+export default function AnalyticsPage() {
+  return <DashboardShell role="Admin" nav={adminNav}><h1 className="mb-6 text-3xl font-semibold">Analytics</h1><div className="grid gap-4 md:grid-cols-3"><MetricCard label="Completion stats" value="72%" icon={TrendingUp} /><MetricCard label="Weak students" value="2" icon={TrendingDown} /><MetricCard label="Top performers" value="18" icon={UsersRound} /></div><div className="mt-6 grid gap-6 xl:grid-cols-2"><Card className="border-0 shadow-sm"><CardHeader><CardTitle>Attendance trends</CardTitle></CardHeader><CardContent className="flex h-72 items-end gap-3">{[64, 72, 88, 81, 93, 76, 91].map((v, i) => <div key={i} className="flex flex-1 flex-col items-center gap-2"><div className="w-full rounded-t-lg bg-slate-950" style={{ height: `${v * 2}px` }} /><span className="text-xs text-slate-500">D{i + 1}</span></div>)}</CardContent></Card><Card className="border-0 shadow-sm"><CardHeader><CardTitle>Assignment submission trends</CardTitle></CardHeader><CardContent className="space-y-4">{students.map((student) => <div key={student.email}><div className="mb-2 flex justify-between text-sm"><span>{student.name}</span><span>{student.progress}%</span></div><Progress value={student.progress} className="h-2" /></div>)}</CardContent></Card></div><Card className="mt-6 border-0 shadow-sm"><CardContent><p className="mb-4 flex items-center gap-2 font-semibold"><BarChart3 className="size-4" /> Student performance segments</p><div className="grid gap-3 md:grid-cols-3"><div className="rounded-xl bg-emerald-50 p-4">Top performing: Ava, Kenji</div><div className="rounded-xl bg-amber-50 p-4">Needs review: Mateo</div><div className="rounded-xl bg-rose-50 p-4">Weak students: Nora, Isha</div></div></CardContent></Card></DashboardShell>;
+}

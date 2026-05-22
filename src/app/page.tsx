@@ -1,103 +1,85 @@
-import Image from "next/image";
+import Link from "next/link";
+import { BarChart3, CalendarCheck, Globe2, GraduationCap, MessageSquare, ShieldCheck, Star, UsersRound } from "lucide-react";
+
+import { Footer, PublicNav, SectionTitle, CourseCard } from "@/components/lms/primitives";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { courses } from "@/data/mock";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="bg-white text-slate-950">
+      <PublicNav />
+      <section className="overflow-hidden border-b bg-[linear-gradient(180deg,#f8fafc_0%,#ffffff_82%)]">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:px-8 lg:py-20">
+          <div>
+            <Badge variant="secondary" className="mb-5">Global cohort LMS</Badge>
+            <h1 className="max-w-4xl text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">Fiona Judson</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">A truly exceptional English teacher goes beyond basic grammar to spark a genuine love for literature and effective communication. By fostering a supportive and engaging classroom environment, empower students to confidently find and express their unique voices.</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg"><Link href="/student">View student demo</Link></Button>
+              <Button asChild size="lg" variant="outline"><Link href="/admin">View admin demo</Link></Button>
+            </div>
+            <div className="mt-10 grid max-w-xl grid-cols-3 gap-4 text-sm">
+              {["2.8k learners", "42 countries", "94% completion"].map((stat) => (
+                <div key={stat} className="rounded-xl border bg-white p-3 shadow-sm">{stat}</div>
+              ))}
+            </div>
+          </div>
+          <div className="relative min-h-[420px] rounded-2xl border bg-slate-950 p-5 text-white shadow-2xl">
+            <div className="flex items-center justify-between">
+              <div><p className="text-sm text-slate-300">Live course cockpit</p><p className="text-2xl font-semibold">Today&apos;s learning flow</p></div>
+              <GraduationCap className="size-8 text-emerald-300" />
+            </div>
+            <div className="mt-8 grid gap-4">
+              {courses.slice(0, 3).map((course) => (
+                <div key={course.slug} className="rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur">
+                  <div className="flex items-center justify-between"><p className="font-medium">{course.title}</p><span>{course.progress}%</span></div>
+                  <div className="mt-3 h-2 rounded-full bg-white/10"><div className="h-2 rounded-full bg-emerald-300" style={{ width: `${course.progress}%` }} /></div>
+                </div>
+              ))}
+            </div>
+            <div className="absolute -bottom-6 left-8 right-8 rounded-2xl bg-white p-4 text-slate-950 shadow-xl">
+              <div className="grid grid-cols-3 gap-3 text-center text-xs">
+                <span>Assignments</span><span>Attendance</span><span>Messages</span>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <SectionTitle eyebrow="Featured courses" title="Cohort-ready learning experiences" text="Course cards, lesson progress, enroll states, and continuation flows are all mocked for demo polish." />
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{courses.slice(0, 3).map((course) => <CourseCard key={course.slug} course={course} />)}</div>
+      </section>
+      <section className="bg-slate-50 py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionTitle eyebrow="Benefits" title="Everything a modern teacher dashboard needs" />
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[
+              [Globe2, "Teach globally", "Coordinate live classes, content drops, and cohorts across time zones."],
+              [BarChart3, "See learner health", "Mock analytics reveal attendance, completion, and assignment trends."],
+              [MessageSquare, "Keep students close", "Discussions, announcements, and messages make the platform feel alive."],
+            ].map(([Icon, title, text]) => (
+              <Card key={title as string} className="border-0 shadow-sm"><CardContent className="pt-2"><Icon className="size-7 text-slate-900" /><h3 className="mt-5 font-semibold">{title as string}</h3><p className="mt-2 text-sm text-slate-600">{text as string}</p></CardContent></Card>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto grid max-w-7xl gap-6 px-4 py-16 sm:px-6 md:grid-cols-4 lg:px-8">
+        {[[UsersRound, "2,840", "students"], [CalendarCheck, "91%", "attendance"], [ShieldCheck, "128", "submitted tasks"], [Star, "4.9/5", "course rating"]].map(([Icon, value, label]) => (
+          <Card key={label as string} className="border-0 text-center shadow-sm"><CardContent><Icon className="mx-auto size-6" /><p className="mt-4 text-3xl font-semibold">{value as string}</p><p className="text-sm text-slate-500">{label as string}</p></CardContent></Card>
+        ))}
+      </section>
+      <section className="bg-slate-950 py-16 text-white">
+        <SectionTitle eyebrow="Testimonials" title="Loved by ambitious learners" text="The experience is mocked, but the workflows mirror a real premium LMS." />
+        <div className="mx-auto mt-10 grid max-w-5xl gap-5 px-4 sm:px-6 md:grid-cols-3">
+          {["The dashboard makes every next step obvious.", "Course progress feels polished and motivating.", "The teacher side is exactly what I expect from SaaS."].map((quote) => (
+            <Card key={quote} className="border-white/10 bg-white/10 text-white shadow-none"><CardContent className="pt-2 text-sm text-slate-200">&quot;{quote}&quot;</CardContent></Card>
+          ))}
+        </div>
+      </section>
+      <Footer />
     </div>
   );
 }
